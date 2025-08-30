@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://ucarecdn.com/385d09ac-fad1-45a4-a0d4-ffb72a34ae0c/-/preview/512x512/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/pdf.css">
+    <title>Convert PDF to PNG - ConvertMyPDF.cloud</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <header id="main-header">
+          <div class="header-container">
+            <a href="/" class="logo">
+              <img src="https://ucarecdn.com/218e5a34-494b-418f-8da4-c918e7676f2e/-/preview/512x512/" alt="Logo" class="logo-icon" />
+              <span class="logo-text">ConvertMyPDF<span class="logo-dot">.</span>cloud</span>
+            </a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </button>
+            
+            <nav class="main-nav">
+              <ul class="nav-list">
+                <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="/merge-pdf" class="nav-link">Merge PDF</a></li>
+                <li class="nav-item"><a href="/compress-pdf" class="nav-link">Compress PDF</a></li>
+                <li class="nav-item"><a href="/about" class="nav-link">About</a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section class="converter-container">
+            <div class="converter-icons">
+              <img src="https://ucarecdn.com/7c4440b7-63f6-41b9-9493-a67bf909e941/-/preview/512x512/" alt="PDF Icon" class="format-icon">
+              <i class="fas fa-arrow-right" style="color: var(--color-gray-400); font-size: 24px;"></i>
+              <img src="https://ucarecdn.com/bc45fb8f-75e6-43e6-8af9-ece55e7f5415/-/preview/512x512/" alt="PNG Icon" class="format-icon">
+            </div>
+
+            <h1 class="converter-title">PDF to PNG Converter</h1>
+            <p class="converter-description">
+              You can quickly transform your PDFs into high-quality PNGs with perfect transparency with our tool.
+            </p>
+
+            <div class="upload-container" id="dropZone">
+              <input type="file" id="fileInput" accept=".pdf" multiple style="display: none;">
+              <div class="upload-default" id="uploadDefault">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h2 class="upload-title">Upload your PDF file</h2>
+                <p class="upload-description">Drag & drop your file here or click to browse</p>
+                <button class="choose-file-btn">
+                  <i class="fas fa-file-upload"></i>
+                  Choose File
+                </button>
+                <p class="file-info">Max file size: 100MB</p>
+              </div>
+              
+              <div class="upload-file-info" id="uploadFileInfo" style="display: none;"></div>
+              
+              <div class="advanced-options" id="advancedOptions" style="display: none;">
+                <button class="advanced-toggle" id="advancedToggle">
+                  <i class="fas fa-cog"></i>
+                  Advanced Options
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </button>
+                <div class="advanced-panel" id="advancedPanel">
+                  <div class="option-group">
+                    <label class="option-label">
+                      Image Quality
+                      <div class="option-value" id="qualityValue">100%</div>
+                    </label>
+                    <input type="range" id="qualitySlider" min="1" max="100" value="100" class="range-slider">
+                  </div>
+                  
+                  <div class="option-group">
+                    <label class="option-label">
+                      Scale
+                      <div class="option-value" id="scaleValue">2.0x</div>
+                    </label>
+                    <input type="range" id="scaleSlider" min="0.5" max="4" value="2" step="0.1" class="range-slider">
+                  </div>
+                  
+                  <div class="option-group">
+                    <label class="option-label">Page Range</label>
+                    <div class="page-range-inputs">
+                      <input type="number" id="pageStart" placeholder="Start" min="1" class="page-input">
+                      <span class="page-range-separator">to</span>
+                      <input type="number" id="pageEnd" placeholder="End" min="1" class="page-input">
+                    </div>
+                  </div>
+                  
+                  <div class="option-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="transparencyCheck" checked>
+                      Preserve Transparency
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="conversionProgress" style="display: none;">
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+                <p class="progress-text">Converting page <span id="currentPage">0</span> of <span id="totalPages">0</span></p>
+              </div>
+
+              <div id="previewContainer" class="preview-container" style="display: none;"></div>
+
+              <div id="downloadContainer" class="download-actions" style="display: none;">
+                <button class="download-btn">
+                  <i class="fas fa-download"></i>
+                  Download All (ZIP)
+                </button>
+                <button class="convert-another-btn">
+                  <i class="fas fa-redo"></i>
+                  Convert Another
+                </button>
+              </div>
+              
+              <div class="action-buttons" id="actionButtons" style="display: none;">
+                <button class="action-btn add-more-btn" id="addMoreBtn">
+                  <i class="fas fa-plus"></i>
+                  Add More
+                </button>
+                <button class="action-btn convert-btn" id="convertBtn">
+                  <i class="fas fa-sync-alt"></i>
+                  Convert Now
+                </button>
+              </div>
+            </div>
+
+            <div class="features-list">
+              <div class="feature-item">
+                <i class="fas fa-image"></i>
+                <h3>High Quality</h3>
+                <p>Convert PDF pages to PNG images while maintaining crystal clear quality and sharpness.</p>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <h3>Preserve Transparency</h3>
+                <p>Keep transparent backgrounds intact for professional design work and digital content.</p>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-lock"></i>
+                <h3>Secure Processing</h3>
+                <p>Your files are automatically deleted after conversion, ensuring complete privacy.</p>
+              </div>
+            </div>
+
+            <div class="how-to-convert">
+              <h2>How to convert PDF to PNG Online for Free</h2>
+              <div class="steps-list">
+                <div class="step-item">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    Click on the 'Choose File' button or drag and drop your PDF file into the upload area.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    Adjust the conversion settings like quality, scale, and transparency options if needed.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    Select specific pages to convert or choose to convert all pages to PNG format.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">4</div>
+                  <div class="step-content">
+                    Click the 'Convert Now' button and wait for the conversion to complete.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">5</div>
+                  <div class="step-content">
+                    Preview the converted PNG images and download them individually or as a ZIP file.
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">6</div>
+                  <div class="step-content">
+                    Your converted PNG files are now ready to use in your projects or presentations.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <article class="tool-article">
+              <h2>Transform Your PDFs into High-Quality PNG Images</h2>
+              <p>
+                Need to convert PDF pages to PNG images? Our free online tool makes it simple. Just upload your PDF and get high-quality PNG files with perfect text clarity and image sharpness. Whether it's a single page or entire document, our converter maintains the original formatting while giving you complete control over quality settings.
+              </p>
+              <p>
+                For designers and developers, we offer full transparency support in PNG outputs. Convert multiple pages at once with consistent quality, and adjust resolution to match your exact needs. Our tool works great for both web graphics and print-ready images.
+              </p>
+              <p>
+                Your files stay safe with our secure, browser-based conversion. No software to install, no sign-up required - just instant, professional results. Files are automatically deleted after conversion, ensuring your documents remain private and protected.
+              </p>
+            </article>
+
+            <section class="popular-tools-section">
+              <button class="popular-tools-heading">Quick Links</button>
+              <h2 class="popular-tools-title">Popular Converters</h2>
+              <div class="popular-tools-grid">
+                <a href="/pdf-to-word" class="tool-link-card" style="--i:1">
+                  <i class="fas fa-file-word tool-link-icon"></i>
+                  <span class="tool-link-text">PDF to Word</span>
+                </a>
+                <a href="/pdf-to-jpg" class="tool-link-card" style="--i:2">
+                  <i class="fas fa-file-image tool-link-icon"></i>
+                  <span class="tool-link-text">PDF to JPG</span>
+                </a>
+                <a href="/pdf-to-powerpoint" class="tool-link-card" style="--i:3">
+                  <i class="fas fa-file-powerpoint tool-link-icon"></i>
+                  <span class="tool-link-text">PDF to PPT</span>
+                </a>
+                <a href="/pdf-to-excel" class="tool-link-card" style="--i:4">
+                  <i class="fas fa-file-excel tool-link-icon"></i>
+                  <span class="tool-link-text">PDF to Excel</span>
+                </a>
+                <a href="/merge-pdf" class="tool-link-card" style="--i:5">
+                  <i class="fas fa-object-group tool-link-icon"></i>
+                  <span class="tool-link-text">Merge PDF</span>
+                </a>
+                <a href="/compress-pdf" class="tool-link-card" style="--i:6">
+                  <i class="fas fa-compress-alt tool-link-icon"></i>
+                  <span class="tool-link-text">Compress PDF</span>
+                </a>
+                <a href="/word-to-pdf" class="tool-link-card" style="--i:7">
+                  <i class="fas fa-file-pdf tool-link-icon"></i>
+                  <span class="tool-link-text">Word to PDF</span>
+                </a>
+                <a href="/jpg-to-pdf" class="tool-link-card" style="--i:8">
+                  <i class="fas fa-images tool-link-icon"></i>
+                  <span class="tool-link-text">JPG to PDF</span>
+                </a>
+                <a href="/protect-pdf" class="tool-link-card" style="--i:9">
+                  <i class="fas fa-lock tool-link-icon"></i>
+                  <span class="tool-link-text">Protect PDF</span>
+                </a>
+                <a href="/unlock-pdf" class="tool-link-card" style="--i:10">
+                  <i class="fas fa-unlock-alt tool-link-icon"></i>
+                  <span class="tool-link-text">Unlock PDF</span>
+                </a>
+              </div>
+            </section>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <div class="footer-content">
+            <div class="footer-logo">
+              <img src="https://ucarecdn.com/218e5a34-494b-418f-8da4-c918e7676f2e/-/preview/512x512/" alt="Logo" class="footer-logo-icon" />
+              <span class="footer-logo-text">ConvertMyPDF<span class="logo-dot">.</span>cloud</span>
+            </div>
+            <p class="footer-description">Online PDF tools with easy-to-use features to convert, compress, edit, protect, and unlock PDF files.</p>
+            <nav class="footer-nav">
+              <a href="/about" class="footer-link">About</a>
+              <a href="/contact" class="footer-link">Contact</a>
+              <a href="/terms" class="footer-link">Terms</a>
+              <a href="/privacy" class="footer-link">Privacy</a>
+            </nav>
+            <div class="footer-copyright">
+              © 2025 ConvertMyPDF.cloud. All rights reserved.
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+    <script type="module" src="src/pdf-to-png.js"></script>
+  </body>
+</html>

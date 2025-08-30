@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://ucarecdn.com/385d09ac-fad1-45a4-a0d4-ffb72a34ae0c/-/preview/512x512/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <title>Contact Us - ConvertMyPDF.cloud</title>
+    <style>
+      .contact-section {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      
+      .contact-title {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: var(--color-primary);
+        text-align: center;
+      }
+      
+      .contact-description {
+        text-align: center;
+        color: var(--color-gray-600);
+        margin-bottom: 40px;
+      }
+
+      .contact-info {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .contact-email {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--color-primary);
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+
+      .contact-form {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--color-gray-700);
+        font-weight: 500;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--color-gray-300);
+        border-radius: var(--radius-md);
+        font-family: inherit;
+        font-size: 1rem;
+      }
+
+      .form-textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-button {
+        width: 100%;
+        padding: 12px;
+        background: var(--color-primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .form-button:hover {
+        background: var(--color-primary-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <header id="main-header">
+          <div class="header-container">
+            <a href="/" class="logo">
+              <img src="https://ucarecdn.com/218e5a34-494b-418f-8da4-c918e7676f2e/-/preview/512x512/" alt="Logo" class="logo-icon" />
+              <span class="logo-text">ConvertMyPDF<span class="logo-dot">.</span>cloud</span>
+            </a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </button>
+            
+            <nav class="main-nav">
+              <ul class="nav-list">
+                <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="/merge-pdf" class="nav-link">Merge PDF</a></li>
+                <li class="nav-item"><a href="/compress-pdf" class="nav-link">Compress PDF</a></li>
+                <li class="nav-item"><a href="/about" class="nav-link">About</a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section class="contact-section">
+            <h1 class="contact-title">Contact Us</h1>
+            <p class="contact-description">Have questions or feedback? We'd love to hear from you.</p>
+
+            <div class="contact-info">
+              <div class="contact-email">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:support@convertmypdf.cloud">support@convertmypdf.cloud</a>
+              </div>
+            </div>
+
+            <form class="contact-form">
+              <div class="form-group">
+                <label class="form-label" for="name">Name</label>
+                <input type="text" id="name" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject</label>
+                <input type="text" id="subject" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Message</label>
+                <textarea id="message" class="form-textarea" required></textarea>
+              </div>
+
+              <button type="submit" class="form-button">Send Message</button>
+            </form>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <div class="footer-content">
+            <div class="footer-logo">
+              <img src="https://ucarecdn.com/218e5a34-494b-418f-8da4-c918e7676f2e/-/preview/512x512/" alt="Logo" class="footer-logo-icon" />
+              <span class="footer-logo-text">ConvertMyPDF<span class="logo-dot">.</span>cloud</span>
+            </div>
+            <p class="footer-description">Online PDF tools with easy-to-use features to convert, compress, edit, protect, and unlock PDF files.</p>
+            <nav class="footer-nav">
+              <a href="/about" class="footer-link">About</a>
+              <a href="/contact" class="footer-link">Contact</a>
+              <a href="/terms" class="footer-link">Terms</a>
+              <a href="/privacy" class="footer-link">Privacy</a>
+            </nav>
+            <div class="footer-copyright">
+              © 2025 ConvertMyPDF.cloud. All rights reserved.
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
